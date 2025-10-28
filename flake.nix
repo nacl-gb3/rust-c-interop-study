@@ -6,16 +6,23 @@
     flake-utils.url = "github:numtide/flake-utils";
   };
 
-  outputs = { nixpkgs, flake-utils, ... }:
-    flake-utils.lib.eachDefaultSystem (system:
+  outputs =
+    { nixpkgs, flake-utils, ... }:
+    flake-utils.lib.eachDefaultSystem (
+      system:
       let
         pkgs = nixpkgs.legacyPackages.${system};
       in
       {
         devShells.default = pkgs.mkShell {
-          packages = [];
-          nativeBuildInputs = [ pkgs.rustc pkgs.cargo ];
+          nativeBuildInputs = [
+            pkgs.rustc
+            pkgs.cargo
+            pkgs.rustPlatform.bindgenHook
+            pkgs.pkg-config
+          ];
           buildInputs = [ ];
         };
-      });
+      }
+    );
 }
