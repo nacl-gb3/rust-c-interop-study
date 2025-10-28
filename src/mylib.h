@@ -1,3 +1,3 @@
 
-void pls_dont_run(void);
-int badreadA();
+// this read is mid
+int badreadA(char *);

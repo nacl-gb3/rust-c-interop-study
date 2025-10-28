@@ -1,9 +1,10 @@
+#include "mylib.h"
+
 #include <stdio.h>
 #include <string.h>
 
-void pls_dont_run() { printf("this shouldn't run\n"); }
-
-int badreadA() {
+int badreadA(char *str) {
   char buf[32];
+  strcpy(buf, str);
   return -1;
 }
