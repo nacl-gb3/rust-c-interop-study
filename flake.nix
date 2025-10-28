@@ -19,6 +19,7 @@
             pkgs.rustc
             pkgs.cargo
             pkgs.rustPlatform.bindgenHook
+            pkgs.gdb
             pkgs.pkg-config
           ];
           buildInputs = [ ];
